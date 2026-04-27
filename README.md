@@ -21,12 +21,15 @@ This stack automates your entire media workflow:
 
 ## 🧱 Architecture
 
+```
 Jellyseerr → Radarr / Sonarr → Prowlarr → qBittorrent → Media Library → Jellyfin
+```
 
 ---
 
 ## 📁 Folder Structure
 
+```text
 C:/Media/
 ├── data/
 │   ├── downloads/
@@ -42,163 +45,213 @@ C:/Media/
     ├── prowlarr/
     ├── bazarr/
     └── jellyseerr/
+```
 
 ---
 
 ## 🐳 Deployment
 
-1. Start stack:
+### 1. Start the stack
+
+```bash
 cd C:/docker/media-stack
 docker compose up -d
+```
 
-2. Verify containers:
+### 2. Verify containers
+
+```bash
 docker ps
+```
 
 ---
 
 ## ⚙️ Initial Setup
 
-### qBittorrent
+---
 
-Login:
-- Username: admin
+## 🔑 qBittorrent
+
+**Login**
+- Username: `admin`
 - Password: check logs
 
-Get password:
+```bash
 docker logs qbittorrent
+```
+
+**Settings**
 
 Default save path:
+```
 /data/downloads
+```
 
-Categories:
-movies → /data/downloads/movies
-series → /data/downloads/series
+**Categories (IMPORTANT)**
+
+| Category | Path |
+|----------|------|
+| movies   | /data/downloads/movies |
+| series   | /data/downloads/series |
 
 ---
 
-### Radarr (Movies)
+## 🎬 Radarr (Movies)
 
 Root folder:
+```
 /data/movies
+```
 
 Download client:
-Host: qbittorrent
-Port: 8080
-Category: movies
+- Host: qbittorrent
+- Port: 8080
+- Category: movies
 
 Language:
-ANY
+- Set to ANY (no restrictions)
 
 ---
 
-### Sonarr (Series)
+## 📺 Sonarr (Series)
 
 Root folder:
+```
 /data/series
+```
 
 Download client:
-Host: qbittorrent
-Port: 8080
-Category: series
+- Host: qbittorrent
+- Port: 8080
+- Category: series
 
 Language:
-ANY
+- Set to ANY
 
 ---
 
-### Prowlarr (Indexers)
+## 🔍 Prowlarr (Indexers)
 
-Add indexers:
+Add indexers (examples):
 - 1337x
 - other trackers
 
-Radarr URL:
-http://radarr:7878
+Connect apps:
 
-Sonarr URL:
+Radarr:
+```
+http://radarr:7878
+```
+
+Sonarr:
+```
 http://sonarr:8989
+```
 
 Enable sync.
 
 ---
 
-### Jellyseerr (Requests)
+## 🎟️ Jellyseerr (Requests)
+
+Login with Jellyfin account.
 
 Connect services:
 
 Radarr:
+```
 http://radarr:7878
+```
 
 Sonarr:
+```
 http://sonarr:8989
+```
 
 ---
 
-### Bazarr (Subtitles)
+## 📝 Bazarr (Subtitles)
 
 Connect:
 
 Radarr:
+```
 http://radarr:7878
+```
 
 Sonarr:
+```
 http://sonarr:8989
+```
 
 Languages:
-English, Hungarian (optional)
+- English
+- Hungarian (optional)
 
 ---
 
-### Jellyfin
+## 📺 Jellyfin
+
+Libraries:
 
 Movies:
+```
 /data/movies
+```
 
 Series:
+```
 /data/series
+```
 
 Optional:
-Enable hardware acceleration (RX 5700 XT)
+- Enable hardware acceleration (RX 5700 XT recommended)
 
 ---
 
 ## 🔄 End-to-End Flow
 
-1. Request content in Jellyseerr
-2. Radarr / Sonarr processes request
-3. Prowlarr finds indexers
-4. qBittorrent downloads content
-5. Files are organized into library folders
-6. Jellyfin streams content
+1. Request content in Jellyseerr  
+2. Radarr / Sonarr processes request  
+3. Prowlarr finds indexers  
+4. qBittorrent downloads content  
+5. Files are organized into library folders  
+6. Jellyfin streams content  
 
 ---
 
 ## ⚠️ Common Issues
 
-Release rejected (language mismatch):
-Set Radarr/Sonarr language profile to ANY
+### ❌ Release rejected (language mismatch)
+Fix:
+- Set Language Profile in Radarr/Sonarr to **ANY**
 
-Downloads not imported:
-- Check /data paths
-- Check qBittorrent categories
+---
 
-Empty Jellyfin library:
+### ❌ Downloads not imported
+Check:
+- Consistent `/data` paths across all containers
+- Matching qBittorrent categories (`movies`, `series`)
+
+---
+
+### ❌ Empty Jellyfin library
 - Verify folder mapping
-- Trigger manual scan
+- Trigger manual library scan
 
 ---
 
 ## 💡 Recommendations
 
-- Use SSD storage for Media folder
+- Use SSD storage for `/Media`
 - Enable renaming in Radarr/Sonarr
 - Use quality profiles (1080p / 4K)
-- Enable Jellyfin auto scan
+- Enable Jellyfin auto library scanning
 
 ---
 
 ## 📌 Notes
 
 - Single-node Docker Compose setup
-- Unified /data structure for hardlink support
+- Unified `/data` structure for hardlink support
 - Stable and simple architecture (no Swarm complexity)
