@@ -25,6 +25,8 @@ services:
       - WEBUI_PASSWORD=${QBIT_WEBUI_PASSWORD}
     ports:
       - "8085:8085"
+      - "6881:6881/tcp"
+      - "6881:6881/udp"
     volumes:
       - C:/Media/config/qbittorrent:/config
       # Unified media folder pool to ensure instant hardlinks function properly
