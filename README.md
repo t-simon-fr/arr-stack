@@ -119,10 +119,16 @@ Categories (important — they drive import paths):
 
 Temporary/incomplete path: `/data/downloads/incomplete`.
 
+> **Note (2026-12):** qBittorrent no longer runs in Docker — it runs as a native
+> Windows app (same ports: WebUI `8085`, peers `6881` TCP+UDP, needed for IPv6
+> inbound which Docker Desktop can't forward). The compose service is kept
+> stopped as a rollback option. Sonarr/Radarr use host `host.docker.internal`
+> with remote path mapping `E:\media\data\` → `/data/`.
+
 ### Radarr / Sonarr
 
 - Root folder: `/data/movies` / `/data/series`
-- Download client: `qbittorrent`, port `8085`, category `movies` / `series`
+- Download client: `host.docker.internal`, port `8085`, category `movies` / `series` (+ remote path mapping `E:\media\data\` → `/data/`)
 - Indexers: managed by Prowlarr (sync via `http://prowlarr:9696`)
 
 ### Prowlarr

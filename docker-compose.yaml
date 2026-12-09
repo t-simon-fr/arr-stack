@@ -13,6 +13,10 @@ services:
       - "8096:8096"
     restart: unless-stopped
 
+  # NOTE (2026-12): qBittorrent runs as a NATIVE Windows app, not in this
+  # container. The service below is kept stopped as a rollback option.
+  # Native WebUI: http://localhost:8085 (same ports). Sonarr/Radarr reach it
+  # via host.docker.internal:8085 with remote path mapping E:\media\data\ -> /data/.
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
